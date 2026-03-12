@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-title">
+          <div class="logo-mark">PM</div>
+          <div>
+            <h1>Product Management</h1>
+            <p class="muted">DummyJSON API · CRUD Interface</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="addProductBtn" class="btn btn-primary" type="button">
+            <span class="btn-icon">+</span> Add Product
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <section class="toolbar" aria-label="Search products">
+        <label class="field">
+          <span class="field-label">Search Products</span>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M14 14l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="searchInput" class="input" type="search" placeholder="Search by title..." autocomplete="off" />
+          </div>
+        </label>
+      </section>
+
+      <section class="card" aria-label="Products table">
+        <header class="card-header">
+          <h2>Products</h2>
+          <p id="statusText" class="muted status-text" aria-live="polite">Ready.</p>
+        </header>
+
+        <div class="table-wrap" role="region" aria-label="Products" tabindex="0">
+          <table class="table">
+            <caption class="sr-only">List of products with actions to view, edit, and delete.</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Title</th>
+                <th scope="col">Price</th>
+                <th scope="col">Category</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Rating</th>
+                <th scope="col" class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTbody">
+              <tr><td colspan="7" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <footer class="card-footer">
+          <div id="paginationInfo" class="pagination-info muted"></div>
+          <div id="paginationControls" class="pagination-controls"></div>
+        </footer>
+      </section>
+    </main>
+
+    <div id="modalRoot" class="modal-root" aria-live="polite"></div>
+    <div id="toastRoot" class="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
